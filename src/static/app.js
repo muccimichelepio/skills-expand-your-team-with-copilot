@@ -1,4 +1,30 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.getElementById("theme-toggle");
+  let theme = "light";
+  try {
+    if (localStorage.getItem("theme") === "dark") {
+      theme = "dark";
+    }
+  } catch (error) {
+    // Theme switching remains available when storage is disabled.
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+
+  applyTheme();
+  themeToggle.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    applyTheme();
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (error) {
+      // Keep the selected theme for this page even if it cannot be saved.
+    }
+  });
+
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
